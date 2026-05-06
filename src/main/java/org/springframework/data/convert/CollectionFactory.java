@@ -45,7 +45,9 @@ public class CollectionFactory {
 		Assert.notNull(collectionType, "Collection type must not be null!");
 
 		if (EnumSet.class.equals(collectionType)) {
-			return EnumSet.noneOf(asEnumType(elementType));
+			@SuppressWarnings({"unchecked", "rawtypes"})
+			EnumSet rawEnumSet = EnumSet.noneOf(asEnumType(elementType));
+			return (Collection<Object>) rawEnumSet;
 		}
 
 		return org.springframework.core.CollectionFactory.createCollection(collectionType, size);
